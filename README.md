@@ -6,10 +6,10 @@ An autonomous, AI-assisted Security Operations Center (SOC) and Incident Investi
 ---
 
 ### 👥 Capstone Project Team
-- **Member 1**: Shivam Kumar (Lead Developer / Security ML)
-- **Member 2**: *[Team Member 2 Name]*
-- **Member 3**: *[Team Member 3 Name]*
-- **Member 4**: *[Team Member 4 Name]*
+- **Member 1**: Shivam Kumar 
+- **Member 2**: Piyush Raj
+- **Member 3**: Rakshit Kapoor
+- **Member 4**: Tripjot Singh
 
 ---
 
