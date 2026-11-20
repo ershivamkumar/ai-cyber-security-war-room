@@ -116,10 +116,13 @@ You MUST output ONLY a valid JSON object matching this schema:
         4. Structured validation with rule-based fallback
         5. Audit logging
         """
-        if isinstance(incident_id_or_str, int):
-            incident = db.query(Incident).filter(Incident.id == incident_id_or_str).first()
+        if isinstance(incident_id_or_str, int) or (isinstance(incident_id_or_str, str) and incident_id_or_str.isdigit()):
+            incident = db.query(Incident).filter(Incident.id == int(incident_id_or_str)).first()
         else:
             incident = db.query(Incident).filter(Incident.incident_id == str(incident_id_or_str)).first()
+
+        if not incident and isinstance(incident_id_or_str, str):
+            incident = db.query(Incident).filter(Incident.incident_id == incident_id_or_str).first()
 
         if not incident:
             return {"error": f"Incident '{incident_id_or_str}' not found", "status": "failed"}

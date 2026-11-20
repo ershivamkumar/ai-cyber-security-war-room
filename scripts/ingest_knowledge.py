@@ -92,10 +92,14 @@ def load_knowledge_files(data_dir: str) -> List[Dict[str, Any]]:
 
 def ingest_knowledge():
     """Main ingestion workflow."""
-    logger.info("Initializing database and ensuring pgvector extension...")
-    with engine.connect() as conn:
-        conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
-        conn.commit()
+    logger.info("Initializing database...")
+    if engine.dialect.name == "postgresql":
+        with engine.connect() as conn:
+            try:
+                conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
+                conn.commit()
+            except Exception as e:
+                logger.warning(f"Failed to enable pgvector extension: {e}")
 
     Base.metadata.create_all(bind=engine)
 

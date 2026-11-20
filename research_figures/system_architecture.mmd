@@ -1,0 +1,98 @@
+%% =========================================================================
+%% IEEE-Style System Architecture Diagram for Cybersecurity Research Paper
+%% "Design and Evaluation of an AI-Assisted Cybersecurity Incident Analysis 
+%%  Framework Integrating Machine Learning and Human-in-the-Loop Verification"
+%% =========================================================================
+
+graph TB
+    subgraph LayerA["LAYER A: USER INTERACTION LAYER (Next.js 16.3 + React 19)"]
+        UI_Analyst["Security Analyst Console<br/>(/ • KPI Cards • Threat Timeline)"]
+        UI_Incident["Incident Investigation Console<br/>(/incidents/[id] • 11-Section Workspace)"]
+        UI_AI["AI Analyst Workspace<br/>(/ai-analyst • Investigation Trigger)"]
+        UI_Analytics["Analytics & Topology<br/>(/analytics • /attack-graph • React Flow)"]
+        UI_HITL["HITL Verification Portal<br/>(/verify/[challengeId] • PIN Auth)"]
+        UI_Reports["Response & Audit Review<br/>(/reports • Compliance & Logs)"]
+    end
+
+    subgraph LayerB["LAYER B: APPLICATION AND API LAYER (FastAPI + SQLAlchemy)"]
+        API_GW["FastAPI Core & REST Routers<br/>(/api/events • /api/incidents • /api/verification • /api/responses)"]
+        CORR_ENG["Correlation Engine<br/>(30-min Sliding Window • IP/User/Host Pivot • Multi-stage Synthesis)"]
+        RISK_ENG["Deterministic Risk Engine<br/>(0.30·ML + 0.25·Anom + 0.25·Sev + 0.20·Asset • 0-100 Score)"]
+        STATE_MCH["Incident State Machine<br/>(11 Validated States • Closed-loop Transition Control)"]
+        MITRE_SVC["MITRE Technique Mapping<br/>(Deterministic TTP Mapping: T1110, T1046, T1078, T1068, T1005)"]
+    end
+
+    subgraph LayerC["LAYER C: DETECTION AND ANALYSIS LAYER (ML Pipeline)"]
+        TELEM_IN["Telemetry Ingestion<br/>(CICIDS2017 Flows • Synthetic SOC Events)"]
+        PREPROC["Feature Preprocessor<br/>(Sanitization • 20 Numerical Flow Features)"]
+        XGB_DET["XGBoost Attack Classifier<br/>(Supervised • 6 Classes • Acc: 99.89%)"]
+        ISO_FOR["Isolation Forest Anomaly<br/>(Unsupervised • Benign Baseline • Thresh: 0.55)"]
+        INF_ENG["Decoupled Parallel Inference<br/>(Independent Execution • Heuristic Fallback)"]
+    end
+
+    subgraph LayerD["LAYER D: AI-ASSISTED INVESTIGATION LAYER (RAG + Ollama LLM)"]
+        CTX_SYN["Context & Timeline Compiler<br/>(Telemetry + XGBoost + Anomaly + MITRE)"]
+        EMB_SVC["SentenceTransformers<br/>(all-MiniLM-L6-v2 • 384-d L2 Normalized)"]
+        PGV_RAG["pgvector RAG Retrieval<br/>(Cosine Distance <=> • Curated Playbooks & Corpus)"]
+        LLM_OLL["Local Ollama LLM (Llama 3)<br/>(Structured JSON Schema Enforcement)"]
+        LLM_FALL["Strict Rule-Based Fallback<br/>(LLM_UNAVAILABLE Guarantee • No Hallucinated Facts)"]
+    end
+
+    subgraph LayerE["LAYER E: DATA STORAGE LAYER (PostgreSQL 16 + pgvector)"]
+        DB_EVENTS["security_events<br/>(Raw & 20 Flow Features)"]
+        DB_DETS["detections & anomalies<br/>(XGBoost Classes & IF Scores)"]
+        DB_INCS["incidents & incident_events<br/>(State, 0-100 Composite Risk)"]
+        DB_MITRE["mitre_techniques & mappings<br/>(Enterprise ATT&CK Matrix)"]
+        DB_KNOW["knowledge_embeddings<br/>(VECTOR(384) pgvector Table)"]
+        DB_VERIF["verification_requests & responses<br/>(Challenges, PIN attestation)"]
+        DB_RESP["response_actions<br/>(Containment Proposals & Execution Logs)"]
+        DB_AUDIT["audit_logs (Immutable)<br/>(Forensic Action & Actor Ledger)"]
+    end
+
+    subgraph LayerF["LAYER F: HUMAN VERIFICATION AND RESPONSE LAYER (HITL Workflow)"]
+        HITL_DISP["1. Challenge Dispatch<br/>(Analyst Trigger • UUID Token • 15m Expiration)"]
+        HITL_PORT["2. User Attestation Portal<br/>(PIN Auth • [CONFIRM: Legitimate] / [DENY: Compromise])"]
+        HITL_REV["3. Analyst 2-Step Approval<br/>(Confirm Outcome • Rationale Requirement)"]
+        RESP_SIM["Controlled Response Engine (SIMULATION)<br/>(Simulated Firewall Block, Host Isolate, Session Revoke)"]
+    end
+
+    %% Key Control & Data Flow Connections
+    UI_Analyst -->|HTTP REST| API_GW
+    UI_Incident -->|API Requests| API_GW
+    UI_HITL -->|PIN & Attestation| API_GW
+
+    TELEM_IN -->|Raw Event| PREPROC
+    PREPROC -->|20-d Vector| INF_ENG
+    INF_ENG -->|Parallel Flow| XGB_DET
+    INF_ENG -->|Parallel Flow| ISO_FOR
+    XGB_DET -->|Confidence C_ML| RISK_ENG
+    ISO_FOR -->|Anomaly Score S_anom| RISK_ENG
+    INF_ENG -->|Persist Inferences| DB_DETS
+    
+    API_GW -->|Telemetry & Detections| CORR_ENG
+    CORR_ENG -->|Composite Risk| DB_INCS
+    CORR_ENG -->|MITRE Links| MITRE_SVC
+    MITRE_SVC -->|TTP Catalog| DB_MITRE
+
+    API_GW -->|Trigger /investigate| CTX_SYN
+    CTX_SYN -->|Search Query| EMB_SVC
+    EMB_SVC -->|384-d Vector| PGV_RAG
+    PGV_RAG -.->|pgvector <=> Query| DB_KNOW
+    PGV_RAG -->|Top-k Evidence| LLM_OLL
+    LLM_OLL -->|Structured JSON| UI_AI
+    LLM_OLL -.->|If Offline| LLM_FALL
+
+    UI_Incident -->|Analyst [Verify]| HITL_DISP
+    HITL_DISP -->|Create Challenge| DB_VERIF
+    HITL_DISP -->|State: AWAITING_VERIF| STATE_MCH
+    UI_HITL -->|Attestation Submit| HITL_PORT
+    HITL_PORT -->|Update Record| DB_VERIF
+    HITL_PORT -->|On DENIAL: Risk=100| STATE_MCH
+    HITL_PORT -->|Escalated Triage| HITL_REV
+    HITL_REV -->|Analyst Approved Action| RESP_SIM
+    RESP_SIM -->|Simulated Execution Log| DB_RESP
+    RESP_SIM -->|State: CONTAINED| STATE_MCH
+    
+    API_GW -.->|Forensic Log| DB_AUDIT
+    RESP_SIM -.->|Action Log| DB_AUDIT
+    HITL_PORT -.->|Verification Log| DB_AUDIT

@@ -68,3 +68,4 @@ models/*.json
 # local environment
 backend/.env
 .env.local
+*.db

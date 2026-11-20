@@ -38,24 +38,50 @@ class RAGService:
         # 1. Generate query embedding
         query_vector = self.embedding_service.generate_embedding(query)
 
-        # 2. Build pgvector query using cosine distance (<=>)
-        # Cosine distance = 1 - cosine_similarity
-        distance_col = KnowledgeEmbedding.embedding.cosine_distance(query_vector).label("distance")
+        # 2. Build pgvector query or compute with numpy
+        is_postgres = bool(db.bind and db.bind.dialect.name == "postgresql")
+        raw_results = None
 
-        stmt = db.query(KnowledgeEmbedding, distance_col)
+        if is_postgres:
+            try:
+                distance_col = KnowledgeEmbedding.embedding.cosine_distance(query_vector).label("distance")
+                stmt = db.query(KnowledgeEmbedding, distance_col)
+                filters = []
+                if source_type:
+                    filters.append(KnowledgeEmbedding.source_type == source_type)
+                if technique_id:
+                    filters.append(KnowledgeEmbedding.technique_id == technique_id)
+                if filters:
+                    stmt = stmt.filter(and_(*filters))
+                raw_results = stmt.order_by(distance_col.asc()).limit(top_k * 2).all()
+            except Exception as e:
+                logger.warning(f"pgvector query failed, falling back to Python similarity: {e}")
+                raw_results = None
 
-        filters = []
-        if source_type:
-            filters.append(KnowledgeEmbedding.source_type == source_type)
-        if technique_id:
-            filters.append(KnowledgeEmbedding.technique_id == technique_id)
+        if raw_results is None:
+            # Universal Python-based cosine similarity (SQLite / in-memory / zero-dependency)
+            import numpy as np
+            stmt = db.query(KnowledgeEmbedding)
+            filters = []
+            if source_type:
+                filters.append(KnowledgeEmbedding.source_type == source_type)
+            if technique_id:
+                filters.append(KnowledgeEmbedding.technique_id == technique_id)
+            if filters:
+                stmt = stmt.filter(and_(*filters))
+            records = stmt.all()
 
-        if filters:
-            stmt = stmt.filter(and_(*filters))
-
-        # Order by distance ascending (most similar first)
-        # Fetch slightly more to account for chunk deduplication
-        raw_results = stmt.order_by(distance_col.asc()).limit(top_k * 2).all()
+            q_arr = np.array(query_vector, dtype=np.float32)
+            q_norm = np.linalg.norm(q_arr)
+            scored = []
+            for rec in records:
+                if rec.embedding:
+                    rec_emb = np.array(rec.embedding, dtype=np.float32)
+                    denom = np.linalg.norm(rec_emb) * q_norm
+                    sim = float(np.dot(rec_emb, q_arr) / denom) if denom > 0 else 0.0
+                    scored.append((rec, 1.0 - sim))
+            scored.sort(key=lambda x: x[1])
+            raw_results = scored[:top_k * 2]
 
         # 3. Deduplicate and format results
         seen_documents = set()

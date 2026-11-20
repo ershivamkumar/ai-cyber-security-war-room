@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" style="background:#FFFFFF; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Arrowhead Markers -->
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+    </marker>
+
+    <!-- Drop Filters for subtle elevation -->
+    <filter id="box-shadow" x="-1%" y="-1%" width="102%" height="104%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.04" />
+    </filter>
+  </defs>
+
+  <!-- ========================================================================= -->
+  <!-- FIGURE HEADER & METADATA -->
+  <!-- ========================================================================= -->
+  <rect x="0" y="0" width="1600" height="980" fill="#FFFFFF" />
+  
+  <text x="35" y="26" font-size="15" font-weight="700" fill="#0F172A" letter-spacing="0.3">
+    Fig. 1. Architectural framework of the AI-Assisted Cybersecurity Incident Analysis Platform with Dual ML Detection and Human-in-the-Loop Verification
+  </text>
+  <line x1="35" y1="36" x2="1565" y2="36" stroke="#E2E8F0" stroke-width="1.2" />
+
+  <!-- ========================================================================= -->
+  <!-- LAYER A: USER INTERACTION LAYER (FRONTEND) -->
+  <!-- ========================================================================= -->
+  <g id="layer-a">
+    <rect x="35" y="50" width="1530" height="115" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />
+    <rect x="45" y="58" width="220" height="20" rx="4" fill="#0284C7" />
+    <text x="52" y="72" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">LAYER A: USER INTERACTION LAYER</text>
+    <text x="275" y="72" font-size="10" font-weight="600" fill="#64748B">[Next.js 16.3 • React 19 • TypeScript • Tailwind CSS • Recharts • React Flow]</text>
+
+    <!-- Component A1: Security Analyst Client -->
+    <rect x="50" y="86" width="210" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="60" y="105" font-size="11.5" font-weight="700" fill="#0F172A">Security Analyst Console</text>
+    <text x="60" y="122" font-size="9.5" fill="#475569">Interactive War Room Dashboard (/)</text>
+    <text x="60" y="138" font-size="9" fill="#0284C7" font-weight="600">KPI Telemetry Cards • Threat Timeline</text>
+
+    <!-- Component A2: Incident Investigation View -->
+    <rect x="280" y="86" width="250" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="290" y="105" font-size="11.5" font-weight="700" fill="#0F172A">Incident Investigation Console</text>
+    <text x="290" y="122" font-size="9.5" fill="#475569">Detailed Review UI (/incidents/[id])</text>
+    <text x="290" y="138" font-size="9" fill="#2563EB" font-weight="600">Chronological Events • MITRE • Telemetry</text>
+
+    <!-- Component A3: AI Analyst Workspace -->
+    <rect x="550" y="86" width="230" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="560" y="105" font-size="11.5" font-weight="700" fill="#0F172A">AI Analyst Workspace</text>
+    <text x="560" y="122" font-size="9.5" fill="#475569">Investigation Trigger (/ai-analyst)</text>
+    <text x="560" y="138" font-size="9" fill="#7C3AED" font-weight="600">Structured Report &amp; Evidence Citations</text>
+
+    <!-- Component A4: Analytics & Threat Graph -->
+    <rect x="800" y="86" width="240" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="810" y="105" font-size="11.5" font-weight="700" fill="#0F172A">Analytics &amp; Threat Topology</text>
+    <text x="810" y="122" font-size="9.5" fill="#475569">Matrix &amp; Graph (/analytics, /attack-graph)</text>
+    <text x="810" y="138" font-size="9" fill="#0D9488" font-weight="600">MITRE Matrix • React Flow Topology</text>
+
+    <!-- Component A5: HITL User Verification Portal -->
+    <rect x="1060" y="86" width="240" height="66" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.4" filter="url(#box-shadow)" />
+    <text x="1070" y="105" font-size="11.5" font-weight="700" fill="#B45309">HITL Verification Portal</text>
+    <text x="1070" y="122" font-size="9.5" fill="#475569">Public Challenge (/verify/[challengeId])</text>
+    <text x="1070" y="138" font-size="9" fill="#D97706" font-weight="600">PIN Auth • [CONFIRM] / [DENY] Actions</text>
+
+    <!-- Component A6: Response & Audit Inspection -->
+    <rect x="1320" y="86" width="230" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="1330" y="105" font-size="11.5" font-weight="700" fill="#0F172A">Response &amp; Audit Review</text>
+    <text x="1330" y="122" font-size="9.5" fill="#475569">Compliance &amp; Reports (/reports)</text>
+    <text x="1330" y="138" font-size="9" fill="#DC2626" font-weight="600">Containment Staging • Forensic History</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER B: APPLICATION AND API LAYER (FASTAPI BACKEND) -->
+  <!-- ========================================================================= -->
+  <g id="layer-b">
+    <rect x="35" y="195" width="1530" height="135" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" />
+    <rect x="45" y="203" width="240" height="20" rx="4" fill="#334155" />
+    <text x="52" y="217" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">LAYER B: APPLICATION AND API LAYER</text>
+    <text x="295" y="217" font-size="10" font-weight="600" fill="#475569">[FastAPI Core • Pydantic v2 • SQLAlchemy 2.0 • REST Endpoints • Uvicorn]</text>
+
+    <!-- Component B1: REST API Gateway -->
+    <rect x="50" y="232" width="280" height="85" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="60" y="250" font-size="11.5" font-weight="700" fill="#0F172A">FastAPI Gateway &amp; REST Routers</text>
+    <text x="60" y="267" font-size="9" fill="#475569">/api/events (Ingest &amp; Query) • /api/health</text>
+    <text x="60" y="282" font-size="9" fill="#475569">/api/incidents (Detail, Decision, /investigate)</text>
+    <text x="60" y="297" font-size="9" fill="#475569">/api/verification • /api/responses • /api/analytics</text>
+    <text x="60" y="311" font-size="8.5" fill="#2563EB" font-weight="600">Pydantic Request Validation &amp; Error Handling</text>
+
+    <!-- Component B2: Temporal Sliding Window Correlation -->
+    <rect x="350" y="232" width="280" height="85" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="360" y="250" font-size="11.5" font-weight="700" fill="#0F172A">Correlation Engine</text>
+    <text x="360" y="267" font-size="9.5" fill="#475569">Sliding Temporal Window (30 min default)</text>
+    <text x="360" y="282" font-size="9" fill="#475569">Pivots on: Source IP, User Account, Hostname</text>
+    <text x="360" y="297" font-size="9" fill="#475569">Multi-Stage Attack Progression Synthesis</text>
+    <text x="360" y="311" font-size="8.5" fill="#0D9488" font-weight="600">Dynamic Title &amp; Severity Chain Escalation</text>
+
+    <!-- Component B3: Deterministic Composite Risk Engine -->
+    <rect x="650" y="232" width="310" height="85" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="660" y="250" font-size="11.5" font-weight="700" fill="#0F172A">Transparent Risk Scoring Engine</text>
+    <text x="660" y="267" font-size="9" fill="#475569">Event Score: 0.30·C_ML + 0.25·S_anom + 0.25·S_sev + 0.20·A_asset</text>
+    <text x="660" y="282" font-size="9" fill="#475569">Incident Score: 0.60·MaxRisk + 0.40·AvgRisk + StageBoost + MitreBoost</text>
+    <text x="660" y="297" font-size="9" fill="#475569">Asset Weighting: DC/Auth (1.00) • DB/Server (0.75) • WS (0.25)</text>
+    <text x="660" y="311" font-size="8.5" fill="#D97706" font-weight="600">Deterministic 0–100 Score • Fully Auditable</text>
+
+    <!-- Component B4: Incident State Machine -->
+    <rect x="980" y="232" width="280" height="85" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="990" y="250" font-size="11.5" font-weight="700" fill="#0F172A">Incident Lifecycle State Machine</text>
+    <text x="990" y="267" font-size="9" fill="#475569">11 Strict States: NEW ➔ INVESTIGATING</text>
+    <text x="990" y="282" font-size="9" fill="#475569">➔ AWAITING_USER_VERIFICATION ➔ USER_CONFIRMED</text>
+    <text x="990" y="297" font-size="9" fill="#475569">➔ USER_DENIED ➔ CONTAINMENT_PENDING ➔ CONTAINED</text>
+    <text x="990" y="311" font-size="8.5" fill="#7C3AED" font-weight="600">Transition Validation • Closed Loop Integrity</text>
+
+    <!-- Component B5: MITRE ATT&CK Mapping Service -->
+    <rect x="1280" y="232" width="270" height="85" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="1290" y="250" font-size="11.5" font-weight="700" fill="#0F172A">MITRE Technique Mapping</text>
+    <text x="1290" y="267" font-size="9.5" fill="#475569">Deterministic Rule &amp; Pattern Mapping</text>
+    <text x="1290" y="282" font-size="9" fill="#475569">T1110 (Brute Force) • T1046 (Port Scan)</text>
+    <text x="1290" y="297" font-size="9" fill="#475569">T1078 (Valid Accounts) • T1068 (PrivEsc)</text>
+    <text x="1290" y="311" font-size="8.5" fill="#2563EB" font-weight="600">Associates Multi-Stage MITRE TTPs</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER C: DETECTION AND ANALYSIS LAYER (ML PIPELINE) -->
+  <!-- ========================================================================= -->
+  <g id="layer-c">
+    <rect x="35" y="355" width="740" height="250" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+    <rect x="45" y="363" width="280" height="20" rx="4" fill="#0D9488" />
+    <text x="52" y="377" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">LAYER C: DETECTION AND ANALYSIS LAYER</text>
+    <text x="335" y="377" font-size="10" font-weight="600" fill="#0F766E">[Dual-Engine ML Strategy: Supervised + Unsupervised]</text>
+
+    <!-- C1: Telemetry Inputs -->
+    <rect x="50" y="395" width="210" height="80" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="60" y="413" font-size="11" font-weight="700" fill="#0F172A">Security Telemetry Ingestion</text>
+    <text x="60" y="430" font-size="9" fill="#475569">• Network Flow Telemetry (CICIDS2017)</text>
+    <text x="60" y="445" font-size="9" fill="#475569">• Synthetic SOC Multi-Stage Attacks</text>
+    <text x="60" y="460" font-size="9" fill="#475569">• Host / Syslog Auth Events</text>
+    <text x="60" y="472" font-size="8.5" fill="#0D9488" font-weight="600">Standardized Event Schema (JSON)</text>
+
+    <!-- C2: Preprocessing -->
+    <rect x="50" y="490" width="210" height="100" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="60" y="508" font-size="11" font-weight="700" fill="#0F172A">Feature Preprocessor</text>
+    <text x="60" y="525" font-size="9" fill="#475569">• Column Header Sanitization &amp; Trim</text>
+    <text x="60" y="539" font-size="9" fill="#475569">• NaN / Inf Zero-Median Imputation</text>
+    <text x="60" y="553" font-size="9" fill="#475569">• Deduplication &amp; Type Casting</text>
+    <text x="60" y="567" font-size="9" fill="#475569">• 20 Essential Flow Features Extraction</text>
+    <text x="60" y="581" font-size="8.5" fill="#0F766E" font-weight="600">Standardized Feature Vector [1, 20]</text>
+
+    <!-- C3: Supervised Model (XGBoost) -->
+    <rect x="290" y="395" width="230" height="95" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.3" filter="url(#box-shadow)" />
+    <rect x="300" y="403" width="130" height="16" rx="3" fill="#CCFBF1" />
+    <text x="305" y="414" font-size="9" font-weight="700" fill="#0F766E">[SUPERVISED ML]</text>
+    <text x="300" y="433" font-size="11.5" font-weight="700" fill="#0F172A">XGBoost Attack Classifier</text>
+    <text x="300" y="449" font-size="9" fill="#475569">Algorithm: XGBClassifier (Tree Gradient Boost)</text>
+    <text x="300" y="463" font-size="9" fill="#475569">Target: BENIGN, PortScan, DDoS, DoS,</text>
+    <text x="300" y="476" font-size="9" fill="#475569">Brute Force, Bot (Accuracy: 99.89%)</text>
+    <text x="300" y="488" font-size="8.5" fill="#0D9488" font-weight="600">Output: Predicted Class &amp; Softmax Conf (C_ML)</text>
+
+    <!-- C4: Unsupervised Model (Isolation Forest) -->
+    <rect x="290" y="500" width="230" height="95" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.3" filter="url(#box-shadow)" />
+    <rect x="300" y="508" width="165" height="16" rx="3" fill="#CCFBF1" />
+    <text x="305" y="519" font-size="9" font-weight="700" fill="#0F766E">[UNSUPERVISED ANOMALY]</text>
+    <text x="300" y="538" font-size="11.5" font-weight="700" fill="#0F172A">Isolation Forest Detector</text>
+    <text x="300" y="554" font-size="9" fill="#475569">Algorithm: sklearn IsolationForest (150 trees)</text>
+    <text x="300" y="568" font-size="9" fill="#475569">Trained Strictly on Benign Traffic Baselines</text>
+    <text x="300" y="581" font-size="9" fill="#475569">Normalized Score [0.0, 1.0], Threshold: 0.55</text>
+    <text x="300" y="593" font-size="8.5" fill="#0D9488" font-weight="600">Output: Anomaly Score (S_anom) &amp; Flag</text>
+
+    <!-- C5: Parallel Inference Coordinator & Notes -->
+    <rect x="540" y="395" width="220" height="200" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="550" y="415" font-size="11.5" font-weight="700" fill="#0F172A">Model Inference Engine</text>
+    <text x="550" y="432" font-size="9.5" fill="#475569">Decoupled Parallel Execution:</text>
+    <text x="550" y="448" font-size="9" fill="#334155">• Both models process normalized</text>
+    <text x="558" y="460" font-size="9" fill="#334155">features independently.</text>
+    <text x="550" y="475" font-size="9" fill="#334155">• Neither model feeds into the other.</text>
+    <text x="550" y="490" font-size="9" fill="#334155">• Outputs stored separately in DB:</text>
+    <text x="558" y="503" font-size="8.5" fill="#0F766E" font-weight="600">- detections table (XGBoost)</text>
+    <text x="558" y="516" font-size="8.5" fill="#0F766E" font-weight="600">- anomalies table (Isolation Forest)</text>
+    <text x="550" y="533" font-size="9" fill="#334155">• Deterministic heuristic fallback</text>
+    <text x="558" y="546" font-size="9" fill="#334155">guarantees pipeline resilience</text>
+    <text x="558" y="559" font-size="9" fill="#334155">if serialized artifacts are missing.</text>
+    <text x="550" y="579" font-size="8.5" fill="#2563EB" font-weight="600">Feeds Correlation &amp; Risk Engines</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER D: AI-ASSISTED INVESTIGATION LAYER (RAG + LOCAL LLM) -->
+  <!-- ========================================================================= -->
+  <g id="layer-d">
+    <rect x="795" y="355" width="770" height="250" rx="8" fill="#FAF5FF" stroke="#7C3AED" stroke-width="1.5" />
+    <rect x="805" y="363" width="310" height="20" rx="4" fill="#7C3AED" />
+    <text x="812" y="377" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">LAYER D: AI-ASSISTED INVESTIGATION LAYER</text>
+    <text x="1125" y="377" font-size="10" font-weight="600" fill="#6D28D9">[Dense Vector RAG + Local Ollama LLM]</text>
+
+    <!-- D1: Context Assembler -->
+    <rect x="810" y="395" width="220" height="95" rx="6" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="820" y="413" font-size="11" font-weight="700" fill="#0F172A">Incident Context Synthesis</text>
+    <text x="820" y="429" font-size="9" fill="#475569">• Aggregates Incident Telemetry</text>
+    <text x="820" y="443" font-size="9" fill="#475569">• XGBoost &amp; Anomaly Peak Scores</text>
+    <text x="820" y="457" font-size="9" fill="#475569">• Chronological Event Timeline</text>
+    <text x="820" y="471" font-size="9" fill="#475569">• Active MITRE Technique Identifiers</text>
+    <text x="820" y="485" font-size="8.5" fill="#7C3AED" font-weight="600">Formulates Dense Search Query</text>
+
+    <!-- D2: Embedding Service -->
+    <rect x="810" y="500" width="220" height="95" rx="6" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2" filter="url(#box-shadow)" />
+    <rect x="820" y="508" width="140" height="16" rx="3" fill="#EDE9FE" />
+    <text x="825" y="519" font-size="8.5" font-weight="700" fill="#6D28D9">[EMBEDDING SERVICE]</text>
+    <text x="820" y="538" font-size="11" font-weight="700" fill="#0F172A">SentenceTransformers</text>
+    <text x="820" y="554" font-size="9" fill="#475569">Model: all-MiniLM-L6-v2 (Local PyTorch)</text>
+    <text x="820" y="568" font-size="9" fill="#475569">384-dimensional dense vectors</text>
+    <text x="820" y="582" font-size="9" fill="#475569">Unit L2-normalization for cosine equiv.</text>
+
+    <!-- D3: pgvector Similarity Search -->
+    <rect x="1050" y="395" width="240" height="200" rx="6" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.3" filter="url(#box-shadow)" />
+    <rect x="1060" y="403" width="150" height="16" rx="3" fill="#EDE9FE" />
+    <text x="1065" y="414" font-size="8.5" font-weight="700" fill="#6D28D9">[VECTOR RETRIEVAL]</text>
+    <text x="1060" y="433" font-size="11.5" font-weight="700" fill="#0F172A">pgvector RAG Retrieval</text>
+    <text x="1060" y="449" font-size="9" fill="#475569">Cosine Distance Operator: &lt;=&gt;</text>
+    <text x="1060" y="463" font-size="9" fill="#475569">Similarity = 1.0 - CosineDistance</text>
+    <text x="1060" y="478" font-size="9" fill="#475569">Curated Knowledge Corpus:</text>
+    <text x="1068" y="492" font-size="8.5" fill="#334155">1. MITRE ATT&amp;CK Corpus (Official)</text>
+    <text x="1068" y="505" font-size="8.5" fill="#334155">2. SOC Remediation Playbooks</text>
+    <text x="1068" y="518" font-size="8.5" fill="#334155">3. Triage &amp; False Positive Guides</text>
+    <text x="1060" y="534" font-size="9" fill="#475569">Deduplication by document_id</text>
+    <text x="1060" y="549" font-size="9" fill="#475569">Top-k Relevant Knowledge Chunks</text>
+    <text x="1060" y="564" font-size="9" fill="#475569">with similarity scores &amp; references</text>
+    <text x="1060" y="582" font-size="8.5" fill="#7C3AED" font-weight="600">Strictly Grounded Domain Context</text>
+
+    <!-- D4: LLM Generation & Fallback -->
+    <rect x="1310" y="395" width="245" height="200" rx="6" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.3" filter="url(#box-shadow)" />
+    <rect x="1320" y="403" width="135" height="16" rx="3" fill="#EDE9FE" />
+    <text x="1325" y="414" font-size="8.5" font-weight="700" fill="#6D28D9">[LOCAL INFERENCE]</text>
+    <text x="1320" y="433" font-size="11.5" font-weight="700" fill="#0F172A">Ollama Local LLM (Llama 3)</text>
+    <text x="1320" y="449" font-size="9" fill="#475569">Endpoint: http://localhost:11434</text>
+    <text x="1320" y="463" font-size="9" fill="#475569">Enforced Structured JSON Schema:</text>
+    <text x="1328" y="476" font-size="8" fill="#475569">• incident_summary &amp; evidence</text>
+    <text x="1328" y="488" font-size="8" fill="#475569">• likely_attack_pattern &amp; MITRE</text>
+    <text x="1328" y="500" font-size="8" fill="#475569">• root_cause_hypothesis</text>
+    <text x="1328" y="512" font-size="8" fill="#475569">• prioritized_recommendations</text>
+    <text x="1328" y="524" font-size="8" fill="#475569">• evidence_references citations</text>
+    <rect x="1320" y="534" width="225" height="42" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8" />
+    <text x="1326" y="546" font-size="8" font-weight="700" fill="#92400E">GUARANTEED FALLBACK (LLM_UNAVAILABLE):</text>
+    <text x="1326" y="558" font-size="7.5" fill="#78350F">Offline Ollama ➔ Deterministic Rule Engine.</text>
+    <text x="1326" y="570" font-size="7.5" fill="#78350F">Explicitly marked RULE_BASED. No hallucinated facts.</text>
+    <text x="1320" y="590" font-size="8" fill="#6D28D9" font-weight="600">Outputs are ADVISORY, not auto-enacted</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER E: DATA STORAGE LAYER (POSTGRESQL + PGVECTOR) -->
+  <!-- ========================================================================= -->
+  <g id="layer-e">
+    <rect x="35" y="625" width="840" height="330" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" />
+    <rect x="45" y="633" width="280" height="20" rx="4" fill="#475569" />
+    <text x="52" y="647" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">LAYER E: DATA STORAGE LAYER</text>
+    <text x="335" y="647" font-size="10" font-weight="600" fill="#475569">[PostgreSQL 16 Engine • pgvector Extension • Docker Compose]</text>
+
+    <!-- Table Group 1: Telemetry & Inferences -->
+    <rect x="50" y="665" width="250" height="120" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="60" y="682" font-size="11" font-weight="700" fill="#0F172A">Telemetry &amp; ML Records</text>
+    <text x="60" y="698" font-size="8.5" fill="#0F766E" font-weight="600">• security_events table</text>
+    <text x="68" y="711" font-size="8" fill="#475569">id (PK), timestamp, src_ip, dst_ip, ports,</text>
+    <text x="68" y="722" font-size="8" fill="#475569">protocol, user, hostname, severity, raw_data</text>
+    <text x="60" y="736" font-size="8.5" fill="#0F766E" font-weight="600">• detections table (XGBoost)</text>
+    <text x="68" y="749" font-size="8" fill="#475569">event_id (FK), predicted_class, confidence</text>
+    <text x="60" y="763" font-size="8.5" fill="#0F766E" font-weight="600">• anomalies table (Isolation Forest)</text>
+    <text x="68" y="776" font-size="8" fill="#475569">event_id (FK), anomaly_score, is_anomalous</text>
+
+    <!-- Table Group 2: Incidents & MITRE -->
+    <rect x="315" y="665" width="260" height="120" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="325" y="682" font-size="11" font-weight="700" fill="#0F172A">Incidents &amp; ATT&amp;CK Mapping</text>
+    <text x="325" y="698" font-size="8.5" fill="#2563EB" font-weight="600">• incidents table</text>
+    <text x="333" y="711" font-size="8" fill="#475569">incident_id, title, severity, risk_score (0-100),</text>
+    <text x="333" y="722" font-size="8" fill="#475569">status, source_ip, user, hostname, summary</text>
+    <text x="325" y="736" font-size="8.5" fill="#2563EB" font-weight="600">• incident_events (M:N Link Table)</text>
+    <text x="333" y="749" font-size="8" fill="#475569">incident_id (FK), event_id (FK)</text>
+    <text x="325" y="763" font-size="8.5" fill="#2563EB" font-weight="600">• mitre_techniques &amp; mappings</text>
+    <text x="333" y="776" font-size="8" fill="#475569">technique_id (PK), tactic, confidence</text>
+
+    <!-- Table Group 3: pgvector Knowledge Store -->
+    <rect x="590" y="665" width="270" height="120" rx="6" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.3" filter="url(#box-shadow)" />
+    <text x="600" y="682" font-size="11" font-weight="700" fill="#6D28D9">knowledge_embeddings (pgvector)</text>
+    <text x="600" y="698" font-size="8.5" fill="#475569">document_id, title, source, source_type</text>
+    <text x="600" y="711" font-size="8.5" fill="#475569">technique_id, chunk_index, content (Text)</text>
+    <rect x="600" y="722" width="250" height="24" rx="4" fill="#EDE9FE" />
+    <text x="606" y="738" font-size="9" font-weight="700" fill="#5B21B6">embedding: VECTOR(384) [Cosine Index &lt;=&gt;]</text>
+    <text x="600" y="760" font-size="8" fill="#475569">• MITRE Enterprise ATT&amp;CK Catalog</text>
+    <text x="600" y="773" font-size="8" fill="#475569">• SOC Remediation Playbooks &amp; Guides</text>
+
+    <!-- Table Group 4: HITL, Response & Audit Logs -->
+    <rect x="50" y="795" width="810" height="145" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="60" y="813" font-size="11" font-weight="700" fill="#0F172A">Governance, HITL Verification &amp; Audit Logs</text>
+    <g transform="translate(60, 825)">
+      <text x="0" y="14" font-size="8.5" font-weight="700" fill="#B45309">• verification_requests:</text>
+      <text x="125" y="14" font-size="8" fill="#475569">id, incident_id (FK), user_id, challenge_id (UUID), status (PENDING/CONFIRMED/DENIED/EXPIRED), activity_summary, expires_at (15m)</text>
+      
+      <text x="0" y="32" font-size="8.5" font-weight="700" fill="#B45309">• verification_responses:</text>
+      <text x="135" y="32" font-size="8" fill="#475569">id, request_id (FK), response (CONFIRMED/DENIED), authenticated (PIN), client_ip, user_agent, responded_at</text>
+      
+      <text x="0" y="50" font-size="8.5" font-weight="700" fill="#DC2626">• response_actions:</text>
+      <text x="110" y="50" font-size="8" fill="#475569">id, incident_id (FK), analyst_id, action (BLOCK_IP, ISOLATE_HOST, etc.), reason, status, parameters, execution_log</text>
+      
+      <text x="0" y="68" font-size="8.5" font-weight="700" fill="#0F172A">• audit_logs (Forensics):</text>
+      <text x="130" y="68" font-size="8" fill="#475569">id, incident_id (FK), action (STATUS_CHANGE, VERIFY, RESPONSE_EXECUTED), actor (analyst/system), details (JSON), timestamp</text>
+      
+      <rect x="0" y="80" width="790" height="24" rx="4" fill="#F1F5F9" />
+      <text x="10" y="96" font-size="8.5" font-weight="600" fill="#334155">Immutable Audit Trail: Every automated trigger, human verification response, analyst approval, and simulated containment is permanently recorded.</text>
+    </g>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER F: HUMAN VERIFICATION AND RESPONSE LAYER (HITL WORKFLOW) -->
+  <!-- ========================================================================= -->
+  <g id="layer-f">
+    <rect x="895" y="625" width="670" height="330" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+    <rect x="905" y="633" width="350" height="20" rx="4" fill="#D97706" />
+    <text x="912" y="647" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">LAYER F: HUMAN VERIFICATION AND RESPONSE LAYER</text>
+    <text x="1265" y="647" font-size="10" font-weight="600" fill="#92400E">[HITL Decision &amp; Simulation Engine]</text>
+
+    <!-- F1: Out-of-Band Challenge Dispatch -->
+    <rect x="910" y="665" width="190" height="110" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="920" y="682" font-size="10.5" font-weight="700" fill="#0F172A">1. Challenge Dispatch</text>
+    <text x="920" y="698" font-size="8.5" fill="#475569">Analyst reviews AI analysis</text>
+    <text x="920" y="711" font-size="8.5" fill="#475569">Clicks [Verify User]</text>
+    <text x="920" y="724" font-size="8" fill="#B45309">• UUID Token Generated</text>
+    <text x="920" y="736" font-size="8" fill="#B45309">• 15-minute expiration clock</text>
+    <text x="920" y="748" font-size="8" fill="#B45309">• Safe non-technical summary</text>
+    <text x="920" y="764" font-size="8" fill="#7C3AED" font-weight="600">Incident ➔ AWAITING_VERIF.</text>
+
+    <!-- F2: User Attestation Portal -->
+    <rect x="1115" y="665" width="210" height="110" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="1125" y="682" font-size="10.5" font-weight="700" fill="#0F172A">2. User Attestation Portal</text>
+    <text x="1125" y="698" font-size="8.5" fill="#475569">Endpoint: /verify/[challengeId]</text>
+    <text x="1125" y="711" font-size="8.5" fill="#475569">User Authenticates (PIN: 1234)</text>
+    
+    <rect x="1125" y="720" width="90" height="20" rx="3" fill="#D1FAE5" stroke="#10B981" stroke-width="0.8" />
+    <text x="1130" y="734" font-size="8" font-weight="700" fill="#065F46">[CONFIRM] (Yes)</text>
+
+    <rect x="1225" y="720" width="90" height="20" rx="3" fill="#FEE2E2" stroke="#EF4444" stroke-width="0.8" />
+    <text x="1230" y="734" font-size="8" font-weight="700" fill="#991B1B">[DENY] (Not me)</text>
+
+    <text x="1125" y="756" font-size="8" fill="#065F46">CONFIRMED ➔ Incident stays open</text>
+    <text x="1125" y="768" font-size="8" fill="#991B1B">DENIED ➔ Auto-escalate to Risk 100</text>
+
+    <!-- F3: Analyst Disposition & Two-Step Auth -->
+    <rect x="1340" y="665" width="210" height="110" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2" filter="url(#box-shadow)" />
+    <text x="1350" y="682" font-size="10.5" font-weight="700" fill="#0F172A">3. Analyst Confirmation</text>
+    <text x="1350" y="698" font-size="8.5" fill="#475569">Two-Step Human Approval Modal</text>
+    <text x="1350" y="712" font-size="8.5" fill="#475569">If User Confirms:</text>
+    <text x="1358" y="724" font-size="8" fill="#065F46">• Mark Legitimate or Deep Investigate</text>
+    <text x="1350" y="738" font-size="8.5" fill="#475569">If User Denies:</text>
+    <text x="1358" y="750" font-size="8" fill="#991B1B">• Mandatory Staged Containment</text>
+    <text x="1358" y="762" font-size="8" fill="#991B1B">• Rationale &amp; Authorizing ID logged</text>
+
+    <!-- F4: Response Simulation Engine -->
+    <rect x="910" y="785" width="640" height="85" rx="6" fill="#FFFFFF" stroke="#F87171" stroke-width="1.3" filter="url(#box-shadow)" />
+    <rect x="920" y="793" width="165" height="16" rx="3" fill="#FEE2E2" />
+    <text x="925" y="804" font-size="8.5" font-weight="700" fill="#991B1B">[SAFETY SIMULATION DRIVER]</text>
+    <text x="920" y="823" font-size="11" font-weight="700" fill="#0F172A">Controlled Response Engine (Simulated Containment)</text>
+    <text x="920" y="839" font-size="8.5" fill="#475569">Executed solely upon explicit Analyst Confirmation. Simulates operational containment safely:</text>
+    <g transform="translate(920, 848)">
+      <rect x="0" y="0" width="115" height="16" rx="3" fill="#F1F5F9" />
+      <text x="5" y="11" font-size="7.5" font-weight="600" fill="#334155">BLOCK_SOURCE_IP</text>
+      
+      <rect x="122" y="0" width="95" height="16" rx="3" fill="#F1F5F9" />
+      <text x="127" y="11" font-size="7.5" font-weight="600" fill="#334155">ISOLATE_HOST</text>
+      
+      <rect x="224" y="0" width="140" height="16" rx="3" fill="#F1F5F9" />
+      <text x="229" y="11" font-size="7.5" font-weight="600" fill="#334155">REVOKE_USER_SESSION</text>
+      
+      <rect x="371" y="0" width="125" height="16" rx="3" fill="#F1F5F9" />
+      <text x="376" y="11" font-size="7.5" font-weight="600" fill="#334155">FORENSIC_SNAPSHOT</text>
+      
+      <rect x="503" y="0" width="115" height="16" rx="3" fill="#F1F5F9" />
+      <text x="508" y="11" font-size="7.5" font-weight="600" fill="#334155">DISABLE_ACCOUNT</text>
+    </g>
+
+    <!-- F5: Scientific Legend Box -->
+    <rect x="910" y="878" width="640" height="68" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="920" y="893" font-size="9.5" font-weight="700" fill="#0F172A">IEEE SCIENTIFIC FIGURE LEGEND &amp; CONTROL TAXONOMY:</text>
+    
+    <line x1="920" y1="906" x2="955" y2="906" stroke="#334155" stroke-width="1.8" />
+    <circle cx="955" cy="906" r="2.5" fill="#334155" />
+    <text x="965" y="909" font-size="8" fill="#334155">Synchronous API / Data Flow</text>
+
+    <line x1="1085" y1="906" x2="1120" y2="906" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4,2" />
+    <circle cx="1120" cy="906" r="2.5" fill="#7C3AED" />
+    <text x="1130" y="909" font-size="8" fill="#7C3AED">Vector Semantic Query / Context</text>
+
+    <line x1="1265" y1="906" x2="1300" y2="906" stroke="#D97706" stroke-width="2" />
+    <circle cx="1300" cy="906" r="2.5" fill="#D97706" />
+    <text x="1310" y="909" font-size="8" fill="#D97706">Human-in-the-Loop Attestation</text>
+
+    <line x1="1440" y1="906" x2="1475" y2="906" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,3" />
+    <circle cx="1475" cy="906" r="2.5" fill="#DC2626" />
+    <text x="1485" y="909" font-size="8" fill="#DC2626">Simulated Containment</text>
+
+    <!-- Sub-legend line 2 -->
+    <text x="920" y="926" font-size="7.8" fill="#475569">
+      <tspan font-weight="700" fill="#0F766E">[1] Automated Prediction:</tspan> XGBoost / Isolation Forest (statistical) |
+      <tspan font-weight="700" fill="#6D28D9">[2] AI Recommendation:</tspan> Ollama / RAG (advisory only) |
+      <tspan font-weight="700" fill="#B45309">[3] Human Decision:</tspan> Required for containment
+    </text>
+    <text x="920" y="938" font-size="7.8" font-weight="600" fill="#B91C1C">
+      * Deterministic Safety Guarantee: All response containment actions are simulated; no production host firewalls or networks are modified.
+    </text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CONNECTING ARROWS & DATA FLOWS (PIXEL-PERFECT, ZERO CROSSING LABELS) -->
+  <!-- ========================================================================= -->
+
+  <!-- Flow 1: Frontend User Interaction <-> FastAPI Gateway -->
+  <line x1="150" y1="152" x2="150" y2="232" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+  <rect x="95" y="180" width="110" height="15" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="100" y="191" font-size="8" font-weight="600" fill="#334155">HTTP / JSON REST API</text>
+
+  <!-- Flow 2: Live Ingested Telemetry -> Preprocessor -->
+  <line x1="155" y1="475" x2="155" y2="490" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+  <rect x="110" y="475" width="90" height="13" rx="2" fill="#FFFFFF" stroke="#99F6E4" stroke-width="0.8" />
+  <text x="115" y="485" font-size="7.5" font-weight="600" fill="#0D9488">Raw Event Dict</text>
+
+  <!-- Flow 3: Preprocessor -> Parallel ML Models -->
+  <path d="M 260 520 L 275 520 L 275 442 L 290 442" fill="none" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <path d="M 260 550 L 275 550 L 275 550 L 290 550" fill="none" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <rect x="250" y="475" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#99F6E4" stroke-width="0.8" />
+  <text x="253" y="485" font-size="7.5" font-weight="600" fill="#0D9488">20-d Vector</text>
+
+  <!-- Flow 4: ML Models -> DB Persistence -->
+  <path d="M 405 490 L 405 500" fill="none" stroke="#0D9488" stroke-width="1.2" />
+  <path d="M 405 595 L 405 615 L 175 615 L 175 665" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-teal)" />
+  <rect x="230" y="608" width="150" height="14" rx="2" fill="#FFFFFF" stroke="#99F6E4" stroke-width="0.8" />
+  <text x="235" y="618" font-size="7.5" font-weight="600" fill="#0D9488">Persist detections &amp; anomalies</text>
+
+  <!-- Flow 5: ML Models -> Correlation & Risk Engines -->
+  <path d="M 490 395 L 490 350 L 490 317" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-slate)" />
+  <rect x="425" y="335" width="130" height="14" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="430" y="345" font-size="7.5" font-weight="600" fill="#334155">Inference Signals (C_ML, S_anom)</text>
+
+  <!-- Flow 6: Correlation Engine -> Incidents Table -->
+  <path d="M 490 317 L 490 340 L 445 340 L 445 665" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-slate)" />
+  <rect x="400" y="620" width="90" height="14" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="405" y="630" font-size="7.5" font-weight="600" fill="#2563EB">Store Incident State</text>
+
+  <!-- Flow 7: FastAPI /investigate -> AI Analyst Context Synthesis -->
+  <path d="M 280 317 L 280 335 L 880 335 L 880 395" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-purple)" />
+  <rect x="520" y="328" width="120" height="14" rx="2" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.8" />
+  <text x="525" y="338" font-size="7.5" font-weight="600" fill="#7C3AED">Trigger AI Investigation</text>
+
+  <!-- Flow 8: Context Synthesis -> Embedding Service -->
+  <line x1="920" y1="490" x2="920" y2="500" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-purple)" />
+  <rect x="880" y="488" width="80" height="13" rx="2" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.8" />
+  <text x="885" y="497" font-size="7.5" font-weight="600" fill="#7C3AED">Query String</text>
+
+  <!-- Flow 9: Embedding Service -> pgvector Query (<=>) -->
+  <path d="M 1030 550 L 1050 550" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-purple)" />
+  <rect x="1005" y="538" width="55" height="13" rx="2" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.8" />
+  <text x="1008" y="548" font-size="7.5" font-weight="600" fill="#7C3AED">384-d Vector</text>
+
+  <!-- Flow 10: pgvector Search -> knowledge_embeddings Table -->
+  <path d="M 1170 595 L 1170 615 L 725 615 L 725 665" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-purple)" />
+  <rect x="860" y="608" width="145" height="14" rx="2" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.8" />
+  <text x="865" y="618" font-size="7.5" font-weight="600" fill="#7C3AED">pgvector Cosine Distance (&lt;=&gt;)</text>
+
+  <!-- Flow 11: Retrieved Context -> Augmented LLM Prompt -->
+  <line x1="1290" y1="495" x2="1310" y2="495" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-purple)" />
+  <rect x="1265" y="482" width="70" height="13" rx="2" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.8" />
+  <text x="1268" y="492" font-size="7" font-weight="600" fill="#7C3AED">Top-k Playbooks</text>
+
+  <!-- Flow 12: LLM Investigation Output -> Analyst Review -->
+  <path d="M 1432 395 L 1432 170 L 665 170 L 665 152" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow-purple)" />
+  <rect x="1000" y="163" width="160" height="14" rx="2" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.8" />
+  <text x="1005" y="173" font-size="7.5" font-weight="600" fill="#7C3AED">Structured Investigation (JSON)</text>
+
+  <!-- Flow 13: Analyst -> Dispatches Verification Challenge -->
+  <path d="M 405 152 L 405 175 L 1005 175 L 1005 665" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <rect x="680" y="170" width="130" height="14" rx="2" fill="#FFFFFF" stroke="#FDE68A" stroke-width="0.8" />
+  <text x="685" y="180" font-size="7.5" font-weight="600" fill="#D97706">Analyst: [Verify User]</text>
+
+  <!-- Flow 14: User Verification Portal <-> Challenge Engine -->
+  <path d="M 1180 152 L 1180 665" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <rect x="1135" y="240" width="90" height="14" rx="2" fill="#FFFFFF" stroke="#FDE68A" stroke-width="0.8" />
+  <text x="1140" y="250" font-size="7.5" font-weight="600" fill="#D97706">PIN Auth &amp; Decision</text>
+
+  <!-- Flow 15: User Denial Escalation -> Risk & Containment -->
+  <path d="M 1220 775 L 1220 785" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-crimson)" />
+
+  <!-- Flow 16: Analyst Confirms Simulated Response Action -->
+  <line x1="1445" y1="775" x2="1445" y2="785" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-crimson)" />
+  <rect x="1390" y="772" width="110" height="14" rx="2" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="0.8" />
+  <text x="1395" y="782" font-size="7.5" font-weight="700" fill="#DC2626">2-Step Analyst Exec</text>
+
+  <!-- Flow 17: Audit Trail from all components -> audit_logs table -->
+  <path d="M 910 830 L 860 830" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-slate)" />
+  <rect x="850" y="822" width="70" height="14" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="855" y="832" font-size="7.5" font-weight="600" fill="#334155">Audit Record</text>
+
+</svg>
