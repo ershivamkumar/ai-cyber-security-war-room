@@ -33,7 +33,7 @@ The **RAG Pipeline** grounds the platform's AI investigations in authoritative c
 
 ## 2. Knowledge Base Architecture
 
-The knowledge corpus resides in [`data/knowledge/`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/data/knowledge/) and consists of three curated, verified datasets:
+The knowledge corpus resides in [`data/knowledge/`](data/knowledge/) and consists of three curated, verified datasets:
 
 1. **Official MITRE ATT&CK Corpus (`mitre_attack_corpus.json`)**:
    - Comprehensive technical documentation for Enterprise ATT&CK techniques:
@@ -62,7 +62,7 @@ The knowledge corpus resides in [`data/knowledge/`](file:///Users/rakshitkapoor/
 
 ## 3. Embedding Service (`EmbeddingService`)
 
-Implemented in [`backend/app/services/embedding_service.py`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/backend/app/services/embedding_service.py):
+Implemented in [`backend/app/services/embedding_service.py`](backend/app/services/embedding_service.py):
 
 - **Model**: `sentence-transformers/all-MiniLM-L6-v2` (running 100% locally via PyTorch / Apple Silicon Metal / CPU).
 - **Embedding Dimensions**: 384.
@@ -103,7 +103,7 @@ PYTHONPATH=. backend/venv/bin/python scripts/ingest_knowledge.py
 
 ## 5. RAG Retrieval Service (`RAGService`)
 
-Implemented in [`backend/app/services/rag_service.py`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/backend/app/services/rag_service.py):
+Implemented in [`backend/app/services/rag_service.py`](backend/app/services/rag_service.py):
 
 ### Retrieval Workflow:
 1. **Query Construction**: Accepts an investigation query string synthesized from incident telemetry.

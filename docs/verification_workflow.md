@@ -42,7 +42,7 @@ The **AI Cyber Security War Room** resolves this dilemma through a dedicated **H
 
 When an analyst identifies suspicious activity involving a valid user account (e.g., user `jdoe` executing privilege escalation on server `srv-app-prod01` from IP `198.51.100.45`):
 
-1. **Analyst Action**: Clicks **[Verify User]** in the Incident Details panel ([`/incidents/[id]`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/src/app/incidents/%5Bid%5D/page.tsx)).
+1. **Analyst Action**: Clicks **[Verify User]** in the Incident Details panel ([`/incidents/[id]`](src/app/incidents/%5Bid%5D/page.tsx)).
 2. **Safe Summary Generation**: The backend automatically synthesizes a safe, non-technical description of the activity suitable for an employee:
    > *"Privilege escalation attempt detected on server srv-app-prod01 (originating IP: 198.51.100.45) on Oct 01, 2026 at 14:15 UTC."*
 3. **Database Record**: Created in `verification_requests` with:
@@ -56,7 +56,7 @@ When an analyst identifies suspicious activity involving a valid user account (e
 
 ## 3. The User Verification Portal (`/verify/[challengeId]`)
 
-The portal is implemented in [`src/app/verify/[challengeId]/page.tsx`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/src/app/verify/%5BchallengeId%5D/page.tsx). It is optimized for both desktop browsers and mobile devices (via demo QR code or shared link).
+The portal is implemented in [`src/app/verify/[challengeId]/page.tsx`](src/app/verify/%5BchallengeId%5D/page.tsx). It is optimized for both desktop browsers and mobile devices (via demo QR code or shared link).
 
 ### Portal Workflow:
 1. **Challenge Lookup**: Loads the challenge record via `GET /api/verification/{challenge_id}`.

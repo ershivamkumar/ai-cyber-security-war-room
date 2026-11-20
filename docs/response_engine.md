@@ -43,7 +43,7 @@ The **AI Cyber Security War Room** implements a **Controlled Response Engine** g
 
 ## 2. Supported Response Actions
 
-Implemented in [`backend/app/services/response_engine.py`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/backend/app/services/response_engine.py):
+Implemented in [`backend/app/services/response_engine.py`](backend/app/services/response_engine.py):
 
 | Action Type | Target | Simulated Subsystem Driver | Execution Log Output |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Implemented in [`backend/app/services/response_engine.py`](file:///Users/rakshit
 
 ## 3. Two-Step Analyst Authorization Flow
 
-The frontend response interface in [`src/app/incidents/[id]/page.tsx`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/src/app/incidents/%5Bid%5D/page.tsx) enforces a strict confirmation flow:
+The frontend response interface in [`src/app/incidents/[id]/page.tsx`](src/app/incidents/%5Bid%5D/page.tsx) enforces a strict confirmation flow:
 
 1. **Action Proposal**:
    - The UI lists all pending response actions recommended by the AI investigation or triggered by a user denial.

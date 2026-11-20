@@ -1,6 +1,15 @@
 # AI Cyber Security War Room
+### 🎓 Capstone Group Project
 
 An autonomous, AI-assisted Security Operations Center (SOC) and Incident Investigation platform designed to ingest raw telemetry, detect attacks with supervised machine learning, flag anomalies with unsupervised algorithms, compute transparent risk scores, deterministically correlate multi-stage attack chains, map techniques to the MITRE ATT&CK framework, retrieve curated defense playbooks via vector similarity (pgvector RAG), generate structured investigations via local LLMs (Ollama), execute human-in-the-loop identity verification, and perform analyst-approved, controlled response containment.
+
+---
+
+### 👥 Capstone Project Team
+- **Member 1**: Shivam Kumar (Lead Developer / Security ML)
+- **Member 2**: *[Team Member 2 Name]*
+- **Member 3**: *[Team Member 3 Name]*
+- **Member 4**: *[Team Member 4 Name]*
 
 ---
 
@@ -264,7 +273,7 @@ npx tsc --noEmit && npm run build
 ## Faculty Demonstration Guide
 
 For a comprehensive 24-step demonstration walk-through from raw telemetry to incident containment and reporting, see:
-👉 [**Faculty Demonstration Guide (`docs/demo.md`)**](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/demo.md)
+👉 [**Faculty Demonstration Guide (`docs/demo.md`)**](docs/demo.md)
 
 ### Quick Demo Summary:
 1. In the Topbar, click **[Simulate SOC Attacks]** and select **Run Faculty Demo Attack Sequence**.
@@ -280,11 +289,11 @@ For a comprehensive 24-step demonstration walk-through from raw telemetry to inc
 
 ## Additional Documentation
 
-- [System Architecture & DB Schema](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/architecture.md)
-- [Complete 12-Stage SOC Workflow](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/workflow.md)
-- [Machine Learning & Anomaly Pipeline](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/ml_pipeline.md)
-- [pgvector RAG & Local LLM Integration](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/rag_pipeline.md)
-- [Human-in-the-Loop User Verification](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/verification_workflow.md)
-- [Controlled Response Engine](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/response_engine.md)
-- [REST API Reference](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/api.md)
-- [Faculty Demonstration Guide](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/docs/demo.md)
+- [System Architecture & DB Schema](docs/architecture.md)
+- [Complete 12-Stage SOC Workflow](docs/workflow.md)
+- [Machine Learning & Anomaly Pipeline](docs/ml_pipeline.md)
+- [pgvector RAG & Local LLM Integration](docs/rag_pipeline.md)
+- [Human-in-the-Loop User Verification](docs/verification_workflow.md)
+- [Controlled Response Engine](docs/response_engine.md)
+- [REST API Reference](docs/api.md)
+- [Faculty Demonstration Guide](docs/demo.md)

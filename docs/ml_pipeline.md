@@ -14,7 +14,7 @@ The **AI Cyber Security War Room** employs a dual-engine machine learning strate
 
 ## 2. Feature Engineering & Preprocessing
 
-The preprocessing pipeline ([`backend/app/ml/preprocessor.py`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/backend/app/ml/preprocessor.py)) implements rigorous data cleaning:
+The preprocessing pipeline ([`backend/app/ml/preprocessor.py`](backend/app/ml/preprocessor.py)) implements rigorous data cleaning:
 
 ### Cleaning Protocol:
 1. **Header Normalization**: Trims all leading and trailing whitespace from column headers (a known quirk of CICFlowMeter exports).
@@ -64,9 +64,9 @@ The preprocessing pipeline ([`backend/app/ml/preprocessor.py`](file:///Users/rak
 All test flows across all 6 classes were correctly classified with zero false positives on benign traffic in the test split.
 
 ### Model Artifacts:
-- Serialized Model: [`models/xgboost_detector.joblib`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/models/xgboost_detector.joblib)
-- Label Encoder: [`models/label_encoder.joblib`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/models/label_encoder.joblib)
-- Full Metrics & Metadata: [`models/xgboost_metadata.json`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/models/xgboost_metadata.json)
+- Serialized Model: [`models/xgboost_detector.joblib`](models/xgboost_detector.joblib)
+- Label Encoder: [`models/label_encoder.joblib`](models/label_encoder.joblib)
+- Full Metrics & Metadata: [`models/xgboost_metadata.json`](models/xgboost_metadata.json)
 
 ---
 
@@ -91,14 +91,14 @@ Evaluated on an unseen test set comprising both benign flows and multi-class att
 - **Attack Outlier Mean Score**: 0.724 (high anomaly)
 
 ### Model Artifacts:
-- Serialized Model: [`models/isolation_forest.joblib`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/models/isolation_forest.joblib)
-- Metadata & Parameters: [`models/anomaly_metadata.json`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/models/anomaly_metadata.json)
+- Serialized Model: [`models/isolation_forest.joblib`](models/isolation_forest.joblib)
+- Metadata & Parameters: [`models/anomaly_metadata.json`](models/anomaly_metadata.json)
 
 ---
 
 ## 5. Transparent Risk Scoring Engine
 
-Rather than relying on an opaque machine learning probability alone, the platform implements a transparent, auditable risk scoring algorithm ([`backend/app/services/risk_engine.py`](file:///Users/rakshitkapoor/Desktop/ai-cyber-security-war-room/backend/app/services/risk_engine.py)).
+Rather than relying on an opaque machine learning probability alone, the platform implements a transparent, auditable risk scoring algorithm ([`backend/app/services/risk_engine.py`](backend/app/services/risk_engine.py)).
 
 ### Mathematical Formulation:
 $$\text{Risk Score} = \min\left(100.0, \left(0.30 \cdot C_{\text{ML}} + 0.25 \cdot S_{\text{anomaly}} + 0.25 \cdot S_{\text{severity}} + 0.20 \cdot A_{\text{asset}}\right) \times 100\right)$$
