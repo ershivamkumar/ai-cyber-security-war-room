@@ -287,6 +287,31 @@ For a comprehensive 24-step demonstration walk-through from raw telemetry to inc
 
 ---
 
+## Live Cloud Deployment (Vercel + Render / Docker)
+
+The application is split into a Next.js frontend and a FastAPI + ML backend, both ready for free-tier cloud deployment:
+
+### 1. Deploy Backend (Render Blueprint or Docker)
+The repository includes [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfile) for one-click backend hosting:
+- **Platform**: Render (Web Service - Free Tier) or Hugging Face Spaces / Railway
+- **Build Command**: `pip install -r backend/requirements.txt`
+- **Start Command**: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`
+- **Health Check Path**: `/api/health`
+- **Environment Variables**:
+  - `APP_ENV=production`
+  - `DATABASE_URL=sqlite:///./warroom.db` *(or attach a managed PostgreSQL + `pgvector` URL)*
+  - `AUTO_SEED_DEMO=true` *(auto-populates initial SOC telemetry on fresh deployments)*
+  - `CORS_ORIGINS=*` *(or set your Vercel frontend URL)*
+
+### 2. Deploy Frontend (Vercel)
+- **Platform**: Vercel (Hobby Free Tier)
+- **Framework Preset**: Next.js
+- **Build Command**: `npm run build` *(configured with `--webpack` for stable CSS bundling)*
+- **Environment Variables**:
+  - `NEXT_PUBLIC_API_URL=https://your-backend-service.onrender.com` *(no trailing slash)*
+
+---
+
 ## Additional Documentation
 
 - [System Architecture & DB Schema](docs/architecture.md)

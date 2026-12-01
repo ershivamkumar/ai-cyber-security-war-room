@@ -20,27 +20,38 @@ import { api, IncidentSummary, InvestigationResult } from "@/lib/api";
 export default function AIAnalystPage() {
   const [incidents, setIncidents] = useState<IncidentSummary[]>([]);
   const [selectedIncidentId, setSelectedIncidentId] = useState<string>("");
+  const [loadingIncidents, setLoadingIncidents] = useState(true);
   const [investigating, setInvestigating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<InvestigationResult | null>(null);
 
   useEffect(() => {
-    api.getIncidents().then((data) => {
-      setIncidents(data);
-      if (data.length > 0) {
-        setSelectedIncidentId(data[0].incident_id);
-      }
-    });
+    setLoadingIncidents(true);
+    api
+      .getIncidents()
+      .then((data) => {
+        setIncidents(data);
+        if (data.length > 0) {
+          setSelectedIncidentId(data[0].incident_id);
+        }
+      })
+      .catch((e) => {
+        console.error("Failed to load incidents:", e);
+        setError("Failed to fetch incidents from SOC backend.");
+      })
+      .finally(() => setLoadingIncidents(false));
   }, []);
 
   const handleRunInvestigation = async () => {
     if (!selectedIncidentId) return;
     try {
       setInvestigating(true);
+      setError(null);
       const res = await api.investigateIncident(selectedIncidentId);
       setResult(res);
-    } catch (e) {
+    } catch (e: any) {
       console.error("Investigation error:", e);
-      alert("Investigation failed.");
+      setError(e?.message || "Investigation failed. Ensure backend service is reachable.");
     } finally {
       setInvestigating(false);
     }
@@ -53,14 +64,20 @@ export default function AIAnalystPage() {
       <Sidebar />
       <Topbar />
 
-      <main className="ml-64 min-h-screen pt-20">
-        <div className="p-8">
+      <main className="min-h-screen pt-20 lg:ml-64">
+        <div className="p-4 sm:p-6 lg:p-8">
+          {error && (
+            <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200">
+              {error}
+            </div>
+          )}
+
           {/* Header */}
           <div className="mb-8">
             <p className="text-xs uppercase tracking-widest text-emerald-400 font-mono">
               Automated Investigation & Synthesis
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               AI Security Analyst
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
@@ -80,19 +97,19 @@ export default function AIAnalystPage() {
                     Investigation Pipeline Architecture
                   </h3>
                   <p className="text-xs text-zinc-400">
-                    Phase 1: Deterministic telemetry synthesis & playbooks • Phase 2: RAG + Open-Source LLM
+                    Phase 1: Deterministic telemetry synthesis & playbooks • Phase 2: Vector RAG + Local LLM
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
                 <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-400">
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  pgvector ready
+                  Vector RAG Ready
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1 text-zinc-300">
                   <Database className="h-3.5 w-3.5 text-blue-400" />
-                  MITRE STIX Connected
+                  MITRE ATT&CK Connected
                 </span>
               </div>
             </div>

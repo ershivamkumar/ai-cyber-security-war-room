@@ -27,6 +27,7 @@ const severityStyles: Record<string, string> = {
 export default function IncidentsPage() {
   const [incidents, setIncidents] = useState<IncidentSummary[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [severityFilter, setSeverityFilter] = useState<string>("");
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -34,6 +35,7 @@ export default function IncidentsPage() {
   const loadIncidents = async () => {
     try {
       setLoading(true);
+      setError(null);
       const data = await api.getIncidents({
         severity: severityFilter || undefined,
         status: statusFilter || undefined,
@@ -41,6 +43,7 @@ export default function IncidentsPage() {
       setIncidents(data);
     } catch (e) {
       console.error("Failed to load incidents:", e);
+      setError("Could not reach the SOC backend API. If waking from sleep, retry in ~30s.");
     } finally {
       setLoading(false);
     }
@@ -67,15 +70,27 @@ export default function IncidentsPage() {
       <Sidebar />
       <Topbar />
 
-      <main className="ml-64 min-h-screen pt-20">
-        <div className="p-8">
+      <main className="min-h-screen pt-20 lg:ml-64">
+        <div className="p-4 sm:p-6 lg:p-8">
+          {error && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+              <span>{error}</span>
+              <button
+                onClick={loadIncidents}
+                className="rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1 font-medium text-amber-100 hover:bg-amber-500/30"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
           {/* Header */}
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-widest text-emerald-400 font-mono">
                 Incident Triage & Correlation
               </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+              <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Correlated Incidents
               </h1>
               <p className="mt-2 text-sm text-zinc-400">
@@ -152,8 +167,8 @@ export default function IncidentsPage() {
             </div>
 
             {loading ? (
-              <div className="p-12 text-center text-sm text-zinc-500">
-                Loading incidents from PostgreSQL...
+              <div className="p-12 text-center text-sm text-zinc-500 animate-pulse">
+                Loading correlated incidents...
               </div>
             ) : filteredIncidents.length === 0 ? (
               <div className="p-12 text-center text-sm text-zinc-500">
@@ -166,7 +181,7 @@ export default function IncidentsPage() {
                   return (
                     <div
                       key={incident.incident_id}
-                      className="flex items-center justify-between px-6 py-4.5 transition hover:bg-zinc-900/50"
+                      className="flex flex-col gap-4 px-4 py-4.5 transition hover:bg-zinc-900/50 sm:flex-row sm:items-center sm:justify-between sm:px-6"
                     >
                       <div className="flex items-start gap-4">
                         <div

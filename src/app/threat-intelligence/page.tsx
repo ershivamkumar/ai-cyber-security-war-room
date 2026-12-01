@@ -19,15 +19,25 @@ import { api, MitreTechnique } from "@/lib/api";
 export default function ThreatIntelligencePage() {
   const [techniques, setTechniques] = useState<MitreTechnique[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [selectedTactic, setSelectedTactic] = useState("");
 
-  useEffect(() => {
+  const loadTechniques = () => {
+    setLoading(true);
+    setError(null);
     api
       .getMitreTechniques()
       .then((data) => setTechniques(data))
-      .catch((e) => console.error("Error loading MITRE techniques:", e))
+      .catch((e) => {
+        console.error("Error loading MITRE techniques:", e);
+        setError("Failed to load MITRE ATT&CK catalogue from backend.");
+      })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadTechniques();
   }, []);
 
   const tactics = Array.from(new Set(techniques.map((t) => t.tactic)));
@@ -48,14 +58,26 @@ export default function ThreatIntelligencePage() {
       <Sidebar />
       <Topbar />
 
-      <main className="ml-64 min-h-screen pt-20">
-        <div className="p-8">
+      <main className="min-h-screen pt-20 lg:ml-64">
+        <div className="p-4 sm:p-6 lg:p-8">
+          {error && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+              <span>{error}</span>
+              <button
+                onClick={loadTechniques}
+                className="rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1 font-medium text-amber-100 hover:bg-amber-500/30"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
           {/* Header */}
           <div className="mb-8">
             <p className="text-xs uppercase tracking-widest text-emerald-400 font-mono">
               Knowledge Base & MITRE ATT&CK Matrix
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Threat Intelligence
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
@@ -95,8 +117,8 @@ export default function ThreatIntelligencePage() {
 
           {/* Techniques Grid */}
           {loading ? (
-            <div className="p-12 text-center text-sm text-zinc-500">
-              Loading MITRE ATT&CK techniques from PostgreSQL...
+            <div className="p-12 text-center text-sm text-zinc-500 animate-pulse">
+              Loading MITRE ATT&CK techniques...
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">

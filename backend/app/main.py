@@ -6,8 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.config import settings
 from backend.app.database import init_db, SessionLocal
 from backend.app.services.mitre_service import MitreService
+from backend.app.services.synthetic_generator import SyntheticGenerator
 from backend.app.routes import health, events, incidents, mitre, dashboard, analytics, verification, responses
 from backend.app.models.knowledge import KnowledgeEmbedding
+from backend.app.models.security_event import SecurityEvent
 from scripts.ingest_knowledge import ingest_knowledge
 
 logging.basicConfig(
@@ -32,6 +34,16 @@ async def lifespan(app: FastAPI):
                 ingest_knowledge()
             except Exception as e:
                 logger.warning(f"Auto-ingestion encountered notice: {e}")
+
+        if settings.AUTO_SEED_DEMO:
+            event_count = db.query(SecurityEvent).count()
+            if event_count == 0:
+                logger.info("Database has no telemetry events; auto-seeding initial SOC demo scenarios...")
+                try:
+                    SyntheticGenerator.seed_all_scenarios(db)
+                    logger.info("Initial SOC demo scenarios seeded successfully.")
+                except Exception as e:
+                    logger.warning(f"Auto-seeding demo scenarios encountered notice: {e}")
     logger.info("War Room backend startup complete.")
     yield
     logger.info("War Room backend shutting down.")
@@ -45,10 +57,13 @@ app = FastAPI(
 )
 
 # CORS middleware for Next.js frontend
+cors_origins = settings.cors_origins_list
+use_wildcard = "*" in cors_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS or ["*"],
-    allow_credentials=True,
+    allow_origins=["*"] if use_wildcard else cors_origins,
+    allow_origin_regex=None if use_wildcard else (settings.CORS_ORIGIN_REGEX or None),
+    allow_credentials=not use_wildcard,
     allow_methods=["*"],
     allow_headers=["*"],
 )

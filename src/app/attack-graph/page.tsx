@@ -21,10 +21,12 @@ export default function AttackGraphPage() {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const loadGraph = async () => {
     try {
       setLoading(true);
+      setError(null);
       const data: AttackGraphData = await api.getAttackGraph();
 
       // Style nodes according to cyber defense aesthetics
@@ -101,6 +103,7 @@ export default function AttackGraphPage() {
       setEdges(styledEdges);
     } catch (e) {
       console.error("Failed to load attack graph:", e);
+      setError("Failed to fetch attack topology from SOC backend.");
     } finally {
       setLoading(false);
     }
@@ -115,15 +118,27 @@ export default function AttackGraphPage() {
       <Sidebar />
       <Topbar />
 
-      <main className="ml-64 min-h-screen pt-20">
-        <div className="p-8">
+      <main className="min-h-screen pt-20 lg:ml-64">
+        <div className="p-4 sm:p-6 lg:p-8">
+          {error && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+              <span>{error}</span>
+              <button
+                onClick={loadGraph}
+                className="rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1 font-medium text-amber-100 hover:bg-amber-500/30"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
           {/* Header */}
-          <div className="mb-6 flex items-end justify-between">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-widest text-emerald-400 font-mono">
                 Adversary Topology & Entity Link Analysis
               </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+              <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Attack Graph
               </h1>
               <p className="mt-2 text-sm text-zinc-400">

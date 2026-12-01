@@ -49,15 +49,30 @@ export default function Home() {
       <Sidebar />
       <Topbar />
 
-      <main className="ml-64 min-h-screen pt-20">
-        <div className="p-8">
+      <main className="min-h-screen pt-20 lg:ml-64">
+        <div className="p-4 sm:p-6 lg:p-8">
+          {error && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+              <span>
+                {error} — if running on a free cloud tier, the backend container may be waking up (~30s).
+              </span>
+              <button
+                onClick={loadStats}
+                disabled={loading}
+                className="rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1 font-medium text-amber-100 hover:bg-amber-500/30 disabled:opacity-50"
+              >
+                {loading ? "Retrying..." : "Retry Connection"}
+              </button>
+            </div>
+          )}
+
           {/* Page heading */}
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-widest text-emerald-400 font-mono">
                 Real-Time SOC Ingestion & Analysis
               </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+              <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Security Operations
               </h1>
               <p className="mt-2 text-sm text-zinc-400">

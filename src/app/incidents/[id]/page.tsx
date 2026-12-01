@@ -75,6 +75,7 @@ export default function IncidentDetailPage({
 
   const [incident, setIncident] = useState<IncidentDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [actionBanner, setActionBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [investigating, setInvestigating] = useState(false);
   const [investigationResult, setInvestigationResult] = useState<InvestigationResult | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<string>("INVESTIGATING");
@@ -94,12 +95,19 @@ export default function IncidentDetailPage({
   const [actionConfirmTarget, setActionConfirmTarget] = useState<number | null>(null);
   const [executingActionId, setExecutingActionId] = useState<number | null>(null);
 
-  const loadIncident = async () => {
+  const notify = (type: "success" | "error", text: string) => {
+    setActionBanner({ type, text });
+    setTimeout(() => setActionBanner(null), 5000);
+  };
+
+  const loadIncident = async (silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       const data = await api.getIncidentDetail(incidentId);
       setIncident(data);
-      setSelectedStatus(data.status);
+      if (!silent) {
+        setSelectedStatus(data.status);
+      }
       if (data.verification_requests) {
         setVerificationList(data.verification_requests);
       }
@@ -109,13 +117,13 @@ export default function IncidentDetailPage({
     } catch (e) {
       console.error("Failed to load incident detail:", e);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadIncident();
-    const interval = setInterval(loadIncident, 10000);
+    loadIncident(false);
+    const interval = setInterval(() => loadIncident(true), 10000);
     return () => clearInterval(interval);
   }, [incidentId]);
 
@@ -124,10 +132,11 @@ export default function IncidentDetailPage({
       setInvestigating(true);
       const res = await api.investigateIncident(incidentId);
       setInvestigationResult(res);
-      await loadIncident();
+      await loadIncident(true);
+      notify("success", `AI Analyst investigation completed (${res.analysis_mode}).`);
     } catch (e) {
       console.error("Investigation failed:", e);
-      alert("AI Analyst investigation failed. Ensure backend server is running.");
+      notify("error", "AI Analyst investigation failed. Ensure backend server is running.");
     } finally {
       setInvestigating(false);
     }
@@ -141,11 +150,11 @@ export default function IncidentDetailPage({
         delivery_method: "DEMO_PORTAL",
         expires_in_minutes: 15,
       });
-      alert(`User verification request dispatched! Challenge ID: ${req.challenge_id}`);
-      await loadIncident();
+      notify("success", `User verification request dispatched (Challenge ID: ${req.challenge_id}).`);
+      await loadIncident(true);
     } catch (e: any) {
       console.error("Failed to create verification challenge:", e);
-      alert("Failed to create user verification request.");
+      notify("error", "Failed to create user verification request.");
     } finally {
       setVerifying(false);
     }
@@ -171,10 +180,11 @@ export default function IncidentDetailPage({
         reason: defaultReason,
         parameters: targetParams,
       });
-      await loadIncident();
+      await loadIncident(true);
+      notify("success", `Containment action '${actionType}' staged for analyst confirmation.`);
     } catch (e: any) {
       console.error("Failed to propose response action:", e);
-      alert(e.message || "Failed to propose action.");
+      notify("error", e.message || "Failed to propose action.");
     } finally {
       setProposingAction(false);
     }
@@ -187,10 +197,11 @@ export default function IncidentDetailPage({
         notes: "Approved and simulated by Lead SOC Analyst in demonstration console.",
       });
       setActionConfirmTarget(null);
-      await loadIncident();
+      await loadIncident(true);
+      notify("success", "Containment action executed in simulation mode and logged to audit trail.");
     } catch (e: any) {
       console.error("Execution failed:", e);
-      alert(e.message || "Failed to execute response action.");
+      notify("error", e.message || "Failed to execute response action.");
     } finally {
       setExecutingActionId(null);
     }
@@ -200,7 +211,7 @@ export default function IncidentDetailPage({
     try {
       await api.rejectResponseAction(actionId, { notes: "Cancelled by analyst." });
       setActionConfirmTarget(null);
-      await loadIncident();
+      await loadIncident(true);
     } catch (e: any) {
       console.error("Failed to reject response:", e);
     }
@@ -215,12 +226,12 @@ export default function IncidentDetailPage({
         action_notes: analystNotes,
         actor: "lead_soc_analyst",
       });
-      alert(`Incident status updated to: ${selectedStatus}`);
+      notify("success", `Incident status updated to: ${selectedStatus}`);
       setAnalystNotes("");
-      await loadIncident();
+      await loadIncident(true);
     } catch (e: any) {
       console.error("Decision submission failed:", e);
-      alert(`Failed to submit decision: ${e.message || "Invalid state transition"}`);
+      notify("error", `Failed to submit decision: ${e.message || "Invalid state transition"}`);
     } finally {
       setDecisionSubmitting(false);
     }
@@ -235,10 +246,11 @@ export default function IncidentDetailPage({
         actor: "lead_soc_analyst",
       });
       setSelectedStatus(newStatus);
-      await loadIncident();
+      await loadIncident(true);
+      notify("success", `Incident status updated to: ${newStatus}`);
     } catch (e: any) {
       console.error("Direct decision failed:", e);
-      alert(`Failed to update status to ${newStatus}: ${e.message || "Invalid state transition"}`);
+      notify("error", `Failed to update status to ${newStatus}: ${e.message || "Invalid state transition"}`);
     } finally {
       setDecisionSubmitting(false);
     }
@@ -249,7 +261,7 @@ export default function IncidentDetailPage({
       <div className="min-h-screen bg-black text-white">
         <Sidebar />
         <Topbar />
-        <main className="ml-64 min-h-screen pt-20 flex items-center justify-center">
+        <main className="min-h-screen pt-20 flex items-center justify-center lg:ml-64">
           <div className="text-zinc-500 font-mono text-sm animate-pulse">
             Loading Incident #{incidentId} Telemetry & Context...
           </div>
@@ -263,7 +275,7 @@ export default function IncidentDetailPage({
       <div className="min-h-screen bg-black text-white">
         <Sidebar />
         <Topbar />
-        <main className="ml-64 min-h-screen pt-20 p-8">
+        <main className="min-h-screen pt-20 p-4 sm:p-6 lg:ml-64 lg:p-8">
           <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-8 text-center">
             <h2 className="text-xl font-bold text-red-400">Incident Not Found</h2>
             <p className="mt-2 text-sm text-zinc-400">
@@ -289,10 +301,22 @@ export default function IncidentDetailPage({
       <Sidebar />
       <Topbar />
 
-      <main className="ml-64 min-h-screen pt-20">
-        <div className="p-8">
+      <main className="min-h-screen pt-20 lg:ml-64">
+        <div className="p-4 sm:p-6 lg:p-8">
+          {actionBanner && (
+            <div
+              className={`mb-6 rounded-xl border px-4 py-3 text-xs ${
+                actionBanner.type === "success"
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                  : "border-red-500/30 bg-red-500/10 text-red-200"
+              }`}
+            >
+              {actionBanner.text}
+            </div>
+          )}
+
           {/* Breadcrumb & Navigation */}
-          <div className="mb-6 flex items-center justify-between">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/incidents"
               className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition"
@@ -305,7 +329,7 @@ export default function IncidentDetailPage({
 
             <div className="flex items-center gap-3">
               <button
-                onClick={loadIncident}
+                onClick={() => loadIncident(false)}
                 className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800 transition"
               >
                 Refresh Data

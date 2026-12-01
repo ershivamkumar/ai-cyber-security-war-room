@@ -26,7 +26,7 @@ export default function ThreatChart({ data = [] }: ThreatChartProps) {
     return (
       <div className="h-64 w-full flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-center">
         <p className="text-xs text-zinc-400 font-medium">No live telemetry time-series recorded</p>
-        <p className="text-[11px] text-zinc-500 mt-1">Telemetry events will chart dynamically as they are ingested from PostgreSQL</p>
+        <p className="text-[11px] text-zinc-500 mt-1">Telemetry events will chart dynamically as they are ingested from the SOC database</p>
       </div>
     );
   }

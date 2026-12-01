@@ -3,12 +3,15 @@
  * Connects Next.js Frontend to FastAPI Backend
  */
 
-export const API_BASE_URL =
+const rawApiBase =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+export const API_BASE_URL = rawApiBase.replace(/\/+$/, "");
 
 export interface HealthStatus {
   status: string;
   database: string;
+  database_dialect?: string;
   models: {
     xgboost_detector: string;
     isolation_forest: string;
