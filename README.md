@@ -1,21 +1,26 @@
 # AI Cyber Security War Room
-### 🎓 Capstone Group Project
 
-An autonomous, AI-assisted Security Operations Center (SOC) and Incident Investigation platform designed to ingest raw telemetry, detect attacks with supervised machine learning, flag anomalies with unsupervised algorithms, compute transparent risk scores, deterministically correlate multi-stage attack chains, map techniques to the MITRE ATT&CK framework, retrieve curated defense playbooks via vector similarity (pgvector RAG), generate structured investigations via local LLMs (Ollama), execute human-in-the-loop identity verification, and perform analyst-approved, controlled response containment.
+> **Individual Portfolio Project** by [Shivam Kumar](https://github.com/ershivamkumar)
 
----
+An autonomous, AI-assisted Security Operations Center (SOC) and Incident Investigation platform designed to ingest raw telemetry, detect attacks with supervised machine learning, flag anomalies with unsupervised algorithms, compute transparent risk scores, deterministically correlate multi-stage attack chains, map techniques to the MITRE ATT&CK framework, retrieve curated defense playbooks via vector similarity (`pgvector` RAG), generate structured investigations via local LLMs (Ollama), execute human-in-the-loop identity verification, and perform analyst-approved, controlled response containment.
 
-### 👥 Capstone Project Team
-- **Member 1**: Shivam Kumar 
-- **Member 2**: Piyush Raj
-- **Member 3**: Rakshit Kapoor
-- **Member 4**: Tripjot Singh
+### Table of Contents
+
+- [Complete End-to-End Pipeline](#complete-end-to-end-pipeline)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Setup & Running Instructions](#setup--running-instructions)
+- [Running Automated Tests](#running-automated-tests)
+- [Faculty Demonstration Guide](#faculty-demonstration-guide)
+- [Live Cloud Deployment (Vercel + Render / Docker)](#live-cloud-deployment-vercel--render--docker)
+- [Additional Documentation](#additional-documentation)
+- [Author](#author)
 
 ---
 
 ## Complete End-to-End Pipeline
 
-```
+```text
 DETECT
   │   (Raw Telemetry Ingestion ➔ Normalization ➔ XGBoost Detection ➔ Isolation Forest Anomaly)
   ▼
@@ -54,33 +59,42 @@ DASHBOARD / REPORT
 
 ## Tech Stack
 
-### Frontend Application:
-- **Framework**: Next.js 16.3 (App Router, Turbopack)
-- **Language**: TypeScript 5
-- **Styling**: Tailwind CSS 4 (Cybersecurity Dark SOC Theme)
-- **Visualizations**: Recharts (Threat Timeline & Telemetry Distributions)
-- **Topology Graph**: React Flow (Interactive Incident-Entity-MITRE Graph)
-- **Icons**: Lucide React
+### Frontend Application
 
-### Backend Core:
-- **Framework**: FastAPI (Python 3.11)
-- **ASGI Server**: Uvicorn
-- **ORM & Database**: SQLAlchemy 2.0 with PostgreSQL 16 & `pgvector`
-- **Validation**: Pydantic v2
-- **Testing**: Pytest & FastAPI TestClient
+| Layer | Technology |
+| --- | --- |
+| **Framework** | Next.js 16.3 (App Router, Turbopack) |
+| **Language** | TypeScript 5 |
+| **Styling** | Tailwind CSS 4 (Cybersecurity Dark SOC Theme) |
+| **Visualizations** | Recharts (Threat Timeline & Telemetry Distributions) |
+| **Topology Graph** | React Flow (Interactive Incident-Entity-MITRE Graph) |
+| **Icons** | Lucide React |
 
-### Machine Learning & AI:
-- **Supervised ML**: XGBoost (`XGBClassifier`) for attack classification (Accuracy: 99.89% on development set)
-- **Anomaly Detection**: Scikit-Learn (`IsolationForest`) for baseline deviation
-- **Vector Embeddings**: SentenceTransformers (`all-MiniLM-L6-v2`, 384 dimensions)
-- **Vector Database**: PostgreSQL 16 with `pgvector` extension
-- **Local LLM Inference**: Ollama (`http://localhost:11434`, `llama3:latest`) with structured JSON enforcement and graceful fallback (`LLM_UNAVAILABLE`)
+### Backend Core
+
+| Layer | Technology |
+| --- | --- |
+| **Framework** | FastAPI (Python 3.11) |
+| **ASGI Server** | Uvicorn |
+| **ORM & Database** | SQLAlchemy 2.0 with PostgreSQL 16 & `pgvector` |
+| **Validation** | Pydantic v2 |
+| **Testing** | Pytest & FastAPI TestClient |
+
+### Machine Learning & AI
+
+| Capability | Technology |
+| --- | --- |
+| **Supervised ML** | XGBoost (`XGBClassifier`) for attack classification (Accuracy: 99.89% on development set) |
+| **Anomaly Detection** | Scikit-Learn (`IsolationForest`) for baseline deviation |
+| **Vector Embeddings** | SentenceTransformers (`all-MiniLM-L6-v2`, 384 dimensions) |
+| **Vector Database** | PostgreSQL 16 with `pgvector` extension |
+| **Local LLM Inference** | Ollama (`http://localhost:11434`, `llama3:latest`) with structured JSON enforcement and graceful fallback (`LLM_UNAVAILABLE`) |
 
 ---
 
 ## Project Structure
 
-```
+```text
 ai-cyber-security-war-room/
 ├── backend/
 │   ├── app/
@@ -183,22 +197,28 @@ ai-cyber-security-war-room/
 ## Setup & Running Instructions
 
 ### 1. Prerequisites
+
 - **Node.js**: v18+ (v20+ recommended)
 - **Python**: 3.11
 - **Docker**: Docker Engine & Docker Compose
-- **Ollama**: (Optional for local LLM inference) `brew install ollama && ollama pull llama3`
+- **Ollama** *(optional for local LLM inference)*: `brew install ollama && ollama pull llama3`
 
 ### 2. Start PostgreSQL with pgvector (Docker Compose)
+
 ```bash
 docker compose up -d
 ```
+
 Verify the container is healthy:
+
 ```bash
 docker ps | grep warroom-postgres
 ```
 
 ### 3. Backend Setup
+
 Create and activate the Python virtual environment:
+
 ```bash
 python3.11 -m venv backend/venv
 source backend/venv/bin/activate
@@ -206,6 +226,7 @@ pip install -r backend/requirements.txt
 ```
 
 ### 4. Train ML Models & Ingest Vector Knowledge Base
+
 ```bash
 # Generate development dataset sample (CICIDS2017 schema)
 PYTHONPATH=. backend/venv/bin/python scripts/download_cicids2017.py
@@ -221,25 +242,32 @@ PYTHONPATH=. backend/venv/bin/python scripts/ingest_knowledge.py
 ```
 
 ### 5. Start Ollama (Local LLM Inference)
+
 ```bash
 ollama serve
 # Ensure model is downloaded:
 ollama pull llama3
 ```
-*Note: If Ollama is not running, the system automatically detects this and returns an explicit `LLM_UNAVAILABLE` status with a transparent rule-based fallback.*
+
+> **Note:** If Ollama is not running, the system automatically detects this and returns an explicit `LLM_UNAVAILABLE` status with a transparent rule-based fallback.
 
 ### 6. Start the Backend API
+
 ```bash
 backend/venv/bin/uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-API Documentation: `http://localhost:8000/docs`
-Health Status: `http://localhost:8000/api/health`
+
+- **API Documentation**: `http://localhost:8000/docs`
+- **Health Status**: `http://localhost:8000/api/health`
 
 ### 7. Start the Next.js Frontend
+
 In a separate terminal:
+
 ```bash
 npm run dev -- -p 3000
 ```
+
 Open `http://localhost:3000` in your browser.
 
 ---
@@ -247,16 +275,19 @@ Open `http://localhost:3000` in your browser.
 ## Running Automated Tests
 
 Run the full Pytest test suite:
+
 ```bash
 PYTHONPATH=. backend/venv/bin/pytest backend/tests/ -v
 ```
+
 The automated test suite verifies:
-- Database connectivity & pgvector vector extension
+
+- Database connectivity & `pgvector` vector extension
 - Supervised XGBoost inference & feature normalization
 - Unsupervised Isolation Forest anomaly scoring
 - Deterministic 0–100 risk scoring
 - Temporal sliding window incident correlation
-- pgvector semantic retrieval (RAG)
+- `pgvector` semantic retrieval (RAG)
 - Ollama local inference & graceful fallback
 - Human-in-the-loop user verification challenges & outcomes
 - Controlled response actions (simulation mode & analyst confirmation)
@@ -264,6 +295,7 @@ The automated test suite verifies:
 - Immutable audit log generation
 
 To run frontend typecheck and production build:
+
 ```bash
 npx tsc --noEmit && npm run build
 ```
@@ -273,15 +305,17 @@ npx tsc --noEmit && npm run build
 ## Faculty Demonstration Guide
 
 For a comprehensive 24-step demonstration walk-through from raw telemetry to incident containment and reporting, see:
-👉 [**Faculty Demonstration Guide (`docs/demo.md`)**](docs/demo.md)
 
-### Quick Demo Summary:
+- [**Faculty Demonstration Guide (`docs/demo.md`)**](docs/demo.md)
+
+### Quick Demo Summary
+
 1. In the Topbar, click **[Simulate SOC Attacks]** and select **Run Faculty Demo Attack Sequence**.
 2. Navigate to **Incidents** and open `INC-20261001-DEMO`.
 3. View the 7-stage attack progression, flow telemetry, transparent risk score (`92.5`), and MITRE ATT&CK techniques (`T1110`, `T1078`, `T1068`, `T1005`, `T1041`).
-4. Click **[Generate AI Investigation]** to witness pgvector RAG evidence retrieval and local Llama 3 structured analysis.
+4. Click **[Generate AI Investigation]** to witness `pgvector` RAG evidence retrieval and local Llama 3 structured analysis.
 5. Click **[Verify User Activity]** to issue a human-in-the-loop challenge, open the `/verify/<challengeId>` portal, enter PIN `1234`, and test user denial.
-6. Observe automatic incident escalation to `CRITICAL` (100.0) and stage containment actions.
+6. Observe automatic incident escalation to `CRITICAL` (`100.0`) and stage containment actions.
 7. Click **[Execute Action]** on `ISOLATE_HOST` to observe two-step analyst confirmation and simulated containment logging.
 8. Inspect the permanent immutable **Audit Trail**, record final analyst disposition, and view the **Attack Graph** and **Compliance Report**.
 
@@ -292,7 +326,9 @@ For a comprehensive 24-step demonstration walk-through from raw telemetry to inc
 The application is split into a Next.js frontend and a FastAPI + ML backend, both ready for free-tier cloud deployment:
 
 ### 1. Deploy Backend (Render Blueprint or Docker)
+
 The repository includes [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfile) for one-click backend hosting:
+
 - **Platform**: Render (Web Service - Free Tier) or Hugging Face Spaces / Railway
 - **Build Command**: `pip install -r backend/requirements.txt`
 - **Start Command**: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`
@@ -304,6 +340,7 @@ The repository includes [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfi
   - `CORS_ORIGINS=*` *(or set your Vercel frontend URL)*
 
 ### 2. Deploy Frontend (Vercel)
+
 - **Platform**: Vercel (Hobby Free Tier)
 - **Framework Preset**: Next.js
 - **Build Command**: `npm run build` *(configured with `--webpack` for stable CSS bundling)*
@@ -322,3 +359,13 @@ The repository includes [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfi
 - [Controlled Response Engine](docs/response_engine.md)
 - [REST API Reference](docs/api.md)
 - [Faculty Demonstration Guide](docs/demo.md)
+
+---
+
+## Author
+
+**Shivam Kumar**
+
+- **GitHub**: [https://github.com/ershivamkumar](https://github.com/ershivamkumar)
+
+*Designed and developed as an individual portfolio project demonstrating end-to-end AI-assisted SOC operations, machine learning threat detection, `pgvector` RAG investigation, human-in-the-loop verification, and full-stack security engineering.*
