@@ -1,7 +1,5 @@
 # AI Cyber Security War Room
 
-> **Individual Portfolio Project** by [Shivam Kumar](https://github.com/ershivamkumar)
-
 An autonomous, AI-assisted Security Operations Center (SOC) and Incident Investigation platform designed to ingest raw telemetry, detect attacks with supervised machine learning, flag anomalies with unsupervised algorithms, compute transparent risk scores, deterministically correlate multi-stage attack chains, map techniques to the MITRE ATT&CK framework, retrieve curated defense playbooks via vector similarity (`pgvector` RAG), generate structured investigations via local LLMs (Ollama), execute human-in-the-loop identity verification, and perform analyst-approved, controlled response containment.
 
 ### Table of Contents
