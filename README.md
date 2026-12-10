@@ -366,4 +366,4 @@ The repository includes [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfi
 
 - **GitHub**: [https://github.com/ershivamkumar](https://github.com/ershivamkumar)
 
-*Designed and developed as an individual portfolio project demonstrating end-to-end AI-assisted SOC operations, machine learning threat detection, `pgvector` RAG investigation, human-in-the-loop verification, and full-stack security engineering.*
+*Designed and developed as a portfolio project demonstrating end-to-end AI-assisted SOC operations, machine learning threat detection, `pgvector` RAG investigation, human-in-the-loop verification, and full-stack security engineering.*
